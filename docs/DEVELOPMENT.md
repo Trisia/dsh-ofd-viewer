@@ -55,9 +55,9 @@ pnpm test           # 纯逻辑单测：文件名判断、资源地址、OFD 文
 
 | 产物 | 说明 |
 | --- | --- |
-| `lib/host/index.js` | 宿主半，约 12 KB（宿主 SDK 包留作裸 import，由 profile 的 `node_modules` 解析） |
+| `lib/host/index.js` | 宿主半，约 16 KB（宿主 SDK 包留作裸 import，由 profile 的 `node_modules` 解析） |
 | `lib/host/ofd-read.js` | 文本抽取，可单独用于调试 |
-| `lib/client/client.js` | 客户端半，约 3.2 MB，内含官方阅读器 |
+| `lib/client/client.js` | 客户端半，约 3.5 MB，内含官方阅读器 |
 | `lib/client/assets/fonts/` | 内置字体约 19 MB，由宿主路由 `/ofd-viewer-plugin/fonts/*` 提供 |
 
 修改代码后重新 `pnpm build`，再在 DSH 里停用/启用本插件（或重启 dsh）以加载新产物。
