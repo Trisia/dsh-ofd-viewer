@@ -106,55 +106,76 @@ function assetPath(relative: string): string {
 }
 
 /**
+ * 判断错误是否为「同一前缀路由已存在」。旧版本把字体路由挂在根上下文上，
+ * 升级后旧路由会残留到进程重启，此时注册同一个前缀会抛该错误。
+ *
+ * @param error 注册路由抛出的错误
+ * @returns 命中本插件前缀的重复路由错误时为 true
+ */
+function isDuplicateFontRoute(error: unknown): boolean {
+  return error instanceof Error
+    && error.message.startsWith('webserver: duplicate ')
+    && error.message.includes(`"${FONT_PATH_PREFIX}"`)
+}
+
+/**
  * 注册内置字体静态路由；非本机来源按连接服务给出的拒绝状态应答。
+ *
+ * 路由挂在插件自身上下文：插件停用或升级时随 fiber 注销，重载后才能再次注册。
  *
  * @param ctx 宿主上下文
  * @returns 无返回值
  */
 function registerFontRoutes(ctx: Context): void {
-  // 改用根上下文注册：插件自身上下文会在 apply 结束且无持有的 fiber 时被卸载，路由随之注销
   const connection = ctx.get('connection') as ConnectionFace | undefined
-  const target = ctx.root
-  target.effect(
-    () =>
-      target.webServer.register({
-        kind: 'prefix',
-        path: FONT_PATH_PREFIX,
-        handler: async (req: IncomingMessage, res: ServerResponse) => {
-          const rejection = connection?.requestRejection?.(req)
-          if (rejection !== undefined) {
-            res.statusCode = rejection
-            res.end()
-            return
-          }
-          if (req.method !== 'GET' && req.method !== 'HEAD') {
-            res.statusCode = 405
-            res.setHeader('allow', 'GET, HEAD')
-            res.end()
-            return
-          }
-          const name = new URL(req.url ?? '/', 'http://localhost').pathname.slice(FONT_PATH_PREFIX.length + 1)
-          const relative = Object.hasOwn(FONT_FILES, name) ? FONT_FILES[name] : undefined
-          if (relative === undefined) {
-            res.statusCode = 404
-            res.end()
-            return
-          }
-          let bytes: Buffer
-          try {
-            bytes = await readFile(assetPath(relative))
-          } catch {
-            res.statusCode = 404
-            res.end()
-            return
-          }
-          res.statusCode = 200
-          res.setHeader('content-type', 'font/woff2')
-          res.setHeader('content-length', String(bytes.byteLength))
-          res.setHeader('cache-control', 'private, max-age=86400')
-          res.end(req.method === 'HEAD' ? undefined : bytes)
-        },
-      }),
+  ctx.effect(
+    () => {
+      try {
+        return ctx.webServer.register({
+          kind: 'prefix',
+          path: FONT_PATH_PREFIX,
+          handler: async (req: IncomingMessage, res: ServerResponse) => {
+            const rejection = connection?.requestRejection?.(req)
+            if (rejection !== undefined) {
+              res.statusCode = rejection
+              res.end()
+              return
+            }
+            if (req.method !== 'GET' && req.method !== 'HEAD') {
+              res.statusCode = 405
+              res.setHeader('allow', 'GET, HEAD')
+              res.end()
+              return
+            }
+            const name = new URL(req.url ?? '/', 'http://localhost').pathname.slice(FONT_PATH_PREFIX.length + 1)
+            const relative = Object.hasOwn(FONT_FILES, name) ? FONT_FILES[name] : undefined
+            if (relative === undefined) {
+              res.statusCode = 404
+              res.end()
+              return
+            }
+            let bytes: Buffer
+            try {
+              bytes = await readFile(assetPath(relative))
+            } catch {
+              res.statusCode = 404
+              res.end()
+              return
+            }
+            res.statusCode = 200
+            res.setHeader('content-type', 'font/woff2')
+            res.setHeader('content-length', String(bytes.byteLength))
+            res.setHeader('cache-control', 'private, max-age=86400')
+            res.end(req.method === 'HEAD' ? undefined : bytes)
+          },
+        })
+      } catch (error) {
+        // 旧版本的根上下文路由残留时沿用既有路由继续激活：字体仍由同一路径提供
+        if (!isDuplicateFontRoute(error)) throw error
+        console.warn(`[ofd-viewer] font route ${FONT_PATH_PREFIX} is already registered; reusing the existing route`)
+        return () => undefined
+      }
+    },
     `ofd-viewer: GET ${FONT_PATH_PREFIX}/<font>`,
   )
 }

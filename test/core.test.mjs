@@ -68,7 +68,8 @@ async function loadReadTool() {
   const { apply } = await import('../lib/host/index.js')
   let definition
   apply({
-    root: { effect: (fn) => fn(), webServer: { register: () => () => {} } },
+    effect: (fn) => fn(),
+    webServer: { register: () => () => {} },
     get: () => undefined,
     tools: { register: (tool) => { definition = tool } },
     workingDirectory: { ensure: async () => root },
