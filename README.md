@@ -41,7 +41,7 @@ DSH 自带的文档预览覆盖 PDF、Word 等格式，但国内公文、电子�
 在 DSH 的 **设置 → 插件 → 添加插件** 中填入插件名与版本号：
 
 ```text
-@cliven/dsh-ofd-viewer@0.1.0
+@cliven/dsh-ofd-viewer@0.1.1
 ```
 
 安装界面示意：
@@ -53,15 +53,15 @@ DSH 自带的文档预览覆盖 PDF、Word 等格式，但国内公文、电子�
 也可以用命令行安装：
 
 ```bash
-dsh plugin --profile web add @cliven/dsh-ofd-viewer@0.1.0
+dsh plugin --profile web add @cliven/dsh-ofd-viewer@0.1.1
 ```
 
-版本号固定为当前发布版本（现在是 `0.1.0`），升级时替换 `@` 后面的数字即可。
+版本号固定为当前发布版本（现在是 `0.1.1`），升级时替换 `@` 后面的数字即可。
 
 离线安装（tgz 见 [Releases](https://github.com/Trisia/dsh-ofd-viewer/releases)）：
 
 ```bash
-dsh plugin --profile web add /绝对路径/cliven-dsh-ofd-viewer-0.1.0.tgz
+dsh plugin --profile web add /绝对路径/cliven-dsh-ofd-viewer-0.1.1.tgz
 ```
 
 安装后重启 DSH Web 服务并刷新页面：客户端启动图在进程启动时组合，已经运行的进程不会自动加载新插件。
