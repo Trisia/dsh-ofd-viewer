@@ -49,7 +49,7 @@ from [ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer).
 In DSH, open **Settings → Plugins → Add plugin** and enter the package name and version:
 
 ```text
-@cliven/dsh-ofd-viewer@0.1.1
+@cliven/dsh-ofd-viewer@0.1.2
 ```
 
 The install dialog:
@@ -61,16 +61,16 @@ The install dialog:
 Or install from the command line:
 
 ```bash
-dsh plugin --profile web add @cliven/dsh-ofd-viewer@0.1.1
+dsh plugin --profile web add @cliven/dsh-ofd-viewer@0.1.2
 ```
 
-The version is pinned to the current release (`0.1.1` right now); to upgrade, replace the number
+The version is pinned to the current release (`0.1.2` right now); to upgrade, replace the number
 after `@`.
 
 Offline install (download the tgz from [Releases](https://github.com/Trisia/dsh-ofd-viewer/releases)):
 
 ```bash
-dsh plugin --profile web add /absolute/path/cliven-dsh-ofd-viewer-0.1.1.tgz
+dsh plugin --profile web add /absolute/path/cliven-dsh-ofd-viewer-0.1.2.tgz
 ```
 
 Restart the DSH Web server and refresh the page afterwards: the client boot graph is composed when
