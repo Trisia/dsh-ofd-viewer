@@ -10,8 +10,6 @@
 declare module '@deepseek-ai/cordis' {
   /** 宿主侧插件上下文（只声明本插件用到的成员）。 */
   export interface Context {
-    /** 子插件上下文：绑定生命周期，随插件卸载。 */
-    readonly root: Context
     /** 读取服务；不存在时返回 undefined。 */
     get(name: string): unknown
     /**

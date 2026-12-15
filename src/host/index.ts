@@ -35,13 +35,6 @@ const MAX_CHARS_PER_PAGE = 4000
  */
 export const inject = ['webServer', 'tools', 'fs', 'workingDirectory', 'clientModules']
 
-
-/** 连接服务的可选面：用于拒绝未经授权来源的请求。 */
-interface ConnectionFace {
-  /** @param req 入站请求 @returns 拒绝时返回状态码，放行返回 undefined */
-  requestRejection?(req: IncomingMessage): number | undefined
-}
-
 /** ofd_read 的调用参数（由 defineTool 依据 schema 校验后传入）。 */
 interface ReadToolArgs {
   /** OFD 文件路径，相对路径以会话工作目录为基准 */
@@ -119,28 +112,21 @@ function isDuplicateFontRoute(error: unknown): boolean {
 }
 
 /**
- * 注册内置字体静态路由；非本机来源按连接服务给出的拒绝状态应答。
- *
  * 路由挂在插件自身上下文：插件停用或升级时随 fiber 注销，重载后才能再次注册。
+ * 内置字体是公开静态资源，按 DSH 0.3 的路由准入规则声明为匿名路由。
  *
  * @param ctx 宿主上下文
  * @returns 无返回值
  */
 function registerFontRoutes(ctx: Context): void {
-  const connection = ctx.get('connection') as ConnectionFace | undefined
   ctx.effect(
     () => {
       try {
         return ctx.webServer.register({
           kind: 'prefix',
           path: FONT_PATH_PREFIX,
+          auth: 'anonymous',
           handler: async (req: IncomingMessage, res: ServerResponse) => {
-            const rejection = connection?.requestRejection?.(req)
-            if (rejection !== undefined) {
-              res.statusCode = rejection
-              res.end()
-              return
-            }
             if (req.method !== 'GET' && req.method !== 'HEAD') {
               res.statusCode = 405
               res.setHeader('allow', 'GET, HEAD')

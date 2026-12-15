@@ -13,7 +13,7 @@
   <a href="https://www.npmjs.com/package/@cliven/dsh-ofd-viewer"><img src="https://img.shields.io/npm/v/@cliven/dsh-ofd-viewer?logo=npm" alt="npm 版本"></a>
   <a href="https://github.com/Trisia/dsh-ofd-viewer/actions/workflows/ci.yml?query=branch%3Amaster"><img src="https://github.com/Trisia/dsh-ofd-viewer/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI 构建状态"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/Trisia/dsh-ofd-viewer" alt="MIT License"></a>
-  <a href="./package.json"><img src="https://img.shields.io/badge/dsh-%E2%89%A50.2.1--rc.2-4B32C3" alt="DSH 版本要求：>= 0.2.1-rc.2"></a>
+  <a href="./package.json"><img src="https://img.shields.io/badge/dsh-%E2%89%A50.3.0--rc.2-4B32C3" alt="DSH 版本要求：>= 0.3.0-rc.2"></a>
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@ DSH 自带的文档预览覆盖 PDF、Word 等格式，但国内公文、电子�
 在 DSH 的 **设置 → 插件 → 添加插件** 中填入插件名与版本号：
 
 ```text
-@cliven/dsh-ofd-viewer@0.1.2
+@cliven/dsh-ofd-viewer@0.1.3
 ```
 
 安装界面示意：
@@ -53,15 +53,15 @@ DSH 自带的文档预览覆盖 PDF、Word 等格式，但国内公文、电子�
 也可以用命令行安装：
 
 ```bash
-dsh plugin --profile web add @cliven/dsh-ofd-viewer@0.1.2
+dsh plugin --profile web add @cliven/dsh-ofd-viewer@0.1.3
 ```
 
-版本号固定为当前发布版本（现在是 `0.1.2`），升级时替换 `@` 后面的数字即可。
+版本号固定为当前发布版本（现在是 `0.1.3`），升级时替换 `@` 后面的数字即可。
 
 离线安装（tgz 见 [Releases](https://github.com/Trisia/dsh-ofd-viewer/releases)）：
 
 ```bash
-dsh plugin --profile web add /绝对路径/cliven-dsh-ofd-viewer-0.1.2.tgz
+dsh plugin --profile web add /绝对路径/cliven-dsh-ofd-viewer-0.1.3.tgz
 ```
 
 安装后重启 DSH Web 服务并刷新页面：客户端启动图在进程启动时组合，已经运行的进程不会自动加载新插件。

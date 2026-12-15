@@ -119,8 +119,8 @@ function apply(ctx: ClientContext): void {
   // 主面板：展示待预览 OFD；插件自身即可选择文件预览（不依赖面板图标入口）
   ctx.effect(() => {
     try {
-      return ctx.slots.register({ name: 'main', key: PANEL_KEY, locale: NS }, (props) =>
-        MainPanel({ t, store, useSession: props.useSession ?? (() => undefined), close: () => selectPanel(null) }),
+      return ctx.slots.register({ name: 'main', key: PANEL_KEY, locale: NS }, () =>
+        MainPanel({ t, store, close: () => selectPanel(null) }),
       )
     } catch (error) {
       console.error('[ofd-viewer] main panel registration failed', error)
@@ -177,9 +177,7 @@ function apply(ctx: ClientContext): void {
             dropLimits: props.dropLimits,
             t,
             openOfd: (file) => {
-              // 附件栏的 sessionId 是当前会话；面板按同一标识读取待预览文件
-              const sessionId = props.sessionId as unknown
-              if (typeof sessionId === 'string' && sessionId !== '') store.show(sessionId, file)
+              store.show(file)
               selectPanel(PANEL_KEY)
             },
           }),

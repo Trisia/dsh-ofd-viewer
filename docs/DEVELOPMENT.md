@@ -6,8 +6,8 @@
 
 | 项 | 要求 |
 | --- | --- |
-| DSH | 提供 `webServer`、`tools`、`fs`、`workingDirectory` 服务的 Web 版（`dsh >= 0.2.1-rc.2`） |
-| Node（构建期） | 22（见 `.nvmrc`） |
+| DSH | 提供 `webServer`、`tools`、`fs`、`workingDirectory` 服务的 Web 版（`dsh >= 0.3.0-rc.2`） |
+| Node（构建期） | 24.22.3（见 `.nvmrc`，DSH 0.3 的最低要求） |
 | 包管理器 | pnpm 11（见 `package.json` 的 `packageManager` 字段） |
 | 浏览器 | Chrome ≥ 67 / 其他支持 Canvas 2D 的现代浏览器 |
 

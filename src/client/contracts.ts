@@ -36,14 +36,6 @@ export interface SlotRegisterOptions {
 /** 插槽组件可用的 prop（只列本插件使用的部分）。 */
 export interface SlotProps {
   /**
-   * 会话快照选择器。
-   * @param selector 从快照取值
-   * @returns 选中值
-   */
-  useSession?: (selector: (snapshot: { sessionId?: string } | undefined) => unknown) => unknown
-  /** 当前会话标识 */
-  sessionId?: string
-  /**
    * 面板信息选择器（用于判断主面板是否已注册）。
    * @param selector 从面板状态取值
    * @returns 选中值

@@ -58,6 +58,7 @@ test('字体路由随插件卸载注销，重载后重新注册', async () => {
   const fiber = ctx.plugin(plugin)
   await fiber
   assert.ok(webServer.routes.has(PREFIX), '激活后应注册字体路由')
+  assert.equal(webServer.routes.get(PREFIX).auth, 'anonymous', '字体静态资源应声明匿名访问')
 
   await fiber.dispose()
   assert.ok(!webServer.routes.has(PREFIX), '插件卸载后应注销字体路由')

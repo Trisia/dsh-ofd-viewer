@@ -32,16 +32,6 @@ declare module '@deepseek-ai/cordis' {
     readonly signal: AbortSignal
   }
 
-  /** 连接服务：用于拒绝非授权来源的请求 */
-  export interface ConnectionService {
-    /**
-     * 判断是否拒绝该请求。
-     * @param request 入站请求
-     * @returns 拒绝状态码，放行返回 undefined
-     */
-    requestRejection(request: unknown): number | undefined
-  }
-
   /** HTTP 路由注册表 */
   export interface WebServerService {
     /**
@@ -53,6 +43,8 @@ declare module '@deepseek-ai/cordis' {
       kind: 'exact' | 'prefix'
       path: string
       handler: (req: any, res: any) => void | Promise<void>
+      /** 路由准入策略；缺省按宿主规则要求认证 */
+      auth?: 'anonymous' | 'required' | 'deny'
     }): () => void
   }
 
@@ -119,8 +111,6 @@ declare module '@deepseek-ai/cordis' {
     get(name: string): any
     /** 注册随插件卸载一起释放的效果 */
     effect(callback: () => (() => void) | undefined, label?: string): any
-    /** 插件根上下文 */
-    readonly root: Context
     /** HTTP 路由服务 */
     readonly webServer: WebServerService
     /** 工具注册表 */

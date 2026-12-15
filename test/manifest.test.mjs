@@ -68,15 +68,22 @@ test('宿主半产物只保留 DSH 运行时提供的裸 import', () => {
   assert.ok(!bare.includes('@deepseek-ai/dsh-llm'), 'dsh-llm 不应被保留为裸 import')
 })
 
-test('宿主 peer 保持 0.2.1 兼容下限，devDependencies 锁定当前联调版本', () => {
+test('宿主 peer、engines 与 devDependencies 对齐当前 DSH 版本', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
-  // 下限写 0.2.0 时 pnpm 会解析到最早的 0.2.0-rc.2；保持 0.2.1 以兼容旧宿主。
+  const dshVersion = '0.3.0-rc.2'
   for (const [name, range] of Object.entries(manifest.peerDependencies)) {
-    assert.equal(range, '>=0.2.1-0 <0.3.0-0', `${name} 的 peer 范围`)
-    // 精确版本让 lockfile 可复现，且 0.2.2-rc.5 仍在上述 peer 范围内。
-    assert.equal(manifest.devDependencies[name], '0.2.2-rc.5', `${name} 的 devDependencies 精确版本`)
+    assert.equal(range, '>=0.3.0-rc.2', `${name} 的 peer 范围`)
+    // 精确版本让 lockfile 可复现，且与当前联调的 DSH 版本一致。
+    assert.equal(manifest.devDependencies[name], dshVersion, `${name} 的 devDependencies 精确版本`)
   }
-  assert.equal(manifest.engines.dsh, '>=0.2.0-0 <0.3.0-0', 'engines.dsh 的版本范围')
+  for (const [name, range] of Object.entries(manifest.devDependencies)) {
+    if (name.startsWith('@deepseek-ai/dsh-')) {
+      assert.equal(range, dshVersion, `${name} 的 devDependencies 精确版本`)
+    }
+  }
+  assert.equal(manifest.devDependencies['@deepseek-ai/cordis'], '~4.2.0')
+  assert.equal(manifest.engines.dsh, '>=0.3.0-rc.2', 'engines.dsh 的版本范围')
+  assert.equal(manifest.dependencies['@ofdrw/ofdrw-viewer-ui'], '^0.3.2', 'OFD 阅读器依赖版本')
 })
 
 test('中英文列表元数据齐全', () => {

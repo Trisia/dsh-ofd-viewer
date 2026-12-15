@@ -10,23 +10,16 @@ import { OfdPanel } from './OfdPanel.js'
 /** 待预览文件登记表。 */
 export interface PanelStore {
   /**
-   * 登记某会话的待预览文件。
-   * @param sessionId 会话标识
+   * 登记待预览文件。
    * @param file 待预览文件
    * @returns 无返回值
    */
-  show(sessionId: string, file: File): void
+  show(file: File): void
   /**
-   * 读取某会话的待预览文件。
-   * @param sessionId 会话标识
+   * 读取最近一次登记的文件。
    * @returns 登记项或 undefined
    */
-  read(sessionId: string): { file: File } | undefined
-  /**
-   * 读取最近一次登记的文件（面板未绑定会话时使用）。
-   * @returns 最近登记项或 undefined
-   */
-  readLatest(): { file: File } | undefined
+  read(): { file: File } | undefined
   /**
    * 订阅登记变化。
    * @param listener 变化回调
@@ -41,19 +34,14 @@ export interface PanelStore {
  * @returns 登记表
  */
 export function createPanelStore(): PanelStore {
-  const bySession = new Map<string, { file: File }>()
   const listeners = new Set<() => void>()
   let latest: { file: File } | undefined
   return {
-    show(sessionId, file) {
+    show(file) {
       latest = { file }
-      bySession.set(sessionId, { file })
       for (const listener of [...listeners]) listener()
     },
-    read(sessionId) {
-      return bySession.get(sessionId)
-    },
-    readLatest() {
+    read() {
       return latest
     },
     subscribe(listener) {
@@ -69,12 +57,6 @@ export interface MainPanelProps {
   t: Translate
   /** 待预览登记表 */
   store: PanelStore
-  /**
-   * 会话快照选择器。
-   * @param selector 从快照取值
-   * @returns 选中值
-   */
-  useSession: (selector: (snapshot: { sessionId?: string } | undefined) => unknown) => unknown
   /** 关闭面板 */
   close: () => void
 }
@@ -85,21 +67,20 @@ export interface MainPanelProps {
  * @param props 组件属性
  * @returns 面板内容
  */
-export function MainPanel({ t, store, useSession, close }: MainPanelProps): ReactNode {
+export function MainPanel({ t, store, close }: MainPanelProps): ReactNode {
   const { createElement, useEffect, useRef, useState } = requireModule<typeof import('react')>('react')
-  const sessionId = useSession((snapshot) => snapshot?.sessionId) as string | undefined
   const [file, setFile] = useState<File | undefined>(undefined)
   const pickerRef = useRef<HTMLInputElement | null>(null)
   useEffect(() => {
-    // 面板无会话绑定时仍要展示「本面板最近一次选择/打开的 OFD」
-    const read = (): File | undefined => (typeof sessionId === 'string' ? store.read(sessionId)?.file : store.readLatest()?.file)
-    setFile(read())
-    return store.subscribe(() => setFile(read()))
-  }, [sessionId])
+    // 主面板是 root 作用域插槽，没有会话绑定，展示最近一次选择或打开的 OFD
+    const sync = (): void => setFile(store.read()?.file)
+    sync()
+    return store.subscribe(sync)
+  }, [])
   const failureText = (message: string): string => t('panel.openFailed', { message })
   const browse = (picked: File | undefined): void => {
     if (picked === undefined) return
-    if (sessionId !== undefined) store.show(sessionId, picked)
+    store.show(picked)
     setFile(picked)
   }
   return (

@@ -13,7 +13,7 @@
   <a href="https://www.npmjs.com/package/@cliven/dsh-ofd-viewer"><img src="https://img.shields.io/npm/v/@cliven/dsh-ofd-viewer?logo=npm" alt="npm version"></a>
   <a href="https://github.com/Trisia/dsh-ofd-viewer/actions/workflows/ci.yml?query=branch%3Amaster"><img src="https://github.com/Trisia/dsh-ofd-viewer/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI status"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/Trisia/dsh-ofd-viewer" alt="MIT License"></a>
-  <a href="./package.json"><img src="https://img.shields.io/badge/dsh-%3E%3D0.2.1--rc.2-4B32C3" alt="Requires DSH >= 0.2.1-rc.2"></a>
+  <a href="./package.json"><img src="https://img.shields.io/badge/dsh-%3E%3D0.3.0--rc.2-4B32C3" alt="Requires DSH >= 0.3.0-rc.2"></a>
 </p>
 
 <p align="center">
@@ -49,7 +49,7 @@ from [ofdrw-viewer](https://github.com/ofdrw/ofdrw-viewer).
 In DSH, open **Settings → Plugins → Add plugin** and enter the package name and version:
 
 ```text
-@cliven/dsh-ofd-viewer@0.1.2
+@cliven/dsh-ofd-viewer@0.1.3
 ```
 
 The install dialog:
@@ -61,16 +61,16 @@ The install dialog:
 Or install from the command line:
 
 ```bash
-dsh plugin --profile web add @cliven/dsh-ofd-viewer@0.1.2
+dsh plugin --profile web add @cliven/dsh-ofd-viewer@0.1.3
 ```
 
-The version is pinned to the current release (`0.1.2` right now); to upgrade, replace the number
+The version is pinned to the current release (`0.1.3` right now); to upgrade, replace the number
 after `@`.
 
 Offline install (download the tgz from [Releases](https://github.com/Trisia/dsh-ofd-viewer/releases)):
 
 ```bash
-dsh plugin --profile web add /absolute/path/cliven-dsh-ofd-viewer-0.1.2.tgz
+dsh plugin --profile web add /absolute/path/cliven-dsh-ofd-viewer-0.1.3.tgz
 ```
 
 Restart the DSH Web server and refresh the page afterwards: the client boot graph is composed when
